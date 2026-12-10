@@ -1,0 +1,108 @@
+<div class="overlay" [class.open]="isOpen()" (click)="onOverlayClick($event)">
+  <div class="modal-wrap">
+    <button class="close-btn" (click)="closeModal()" aria-label="Close">✕</button>
+    <div class="modal">
+      <div class="modal-tabbar">
+        <div class="filename-tab">{{ filename() }}</div>
+        <div class="status-tab" [class.pending]="isPending()">
+          <span class="status-dot"></span>
+          <span>{{ statusLabel() }}</span>
+        </div>
+        <div class="spacer"></div>
+        <button class="copy-btn" [class.copied]="copied()" (click)="copyToClipboard()">
+          {{ copied() ? '✓ Copied' : '⧉ Copy' }}
+        </button>
+      </div>
+      <div class="toggle-row">
+        <span class="lbl" [class.active]="!prettyMode()">Raw JSON</span>
+        <button class="switch" [class.on]="prettyMode()" (click)="togglePrettyMode()" aria-label="Toggle view"></button>
+        <span class="lbl" [class.active]="prettyMode()">Pretty UI</span>
+      </div>
+      <div class="modal-body">
+        @if (isPending()) {
+          <div class="json-view" style="color:var(--muted)">
+            fetching {{ filename() }}<span class="cursor" style="opacity:1;animation:blink 1s step-end infinite">|</span>
+          </div>
+        } @else {
+          @if (!prettyMode()) {
+            <div class="json-view" [innerHTML]="highlightedJson()"></div>
+          } @else {
+            <div class="pretty-view">
+              @if (category() === 'education') {
+                <div class="pretty-view">
+                  <div class="p-row">
+                    <div class="k-label">Faculty</div>
+                    <div class="v-label">{{ data().education.Faculty }}</div>
+                  </div>
+                  <div class="p-row">
+                    <div class="k-label">University</div>
+                    <div class="v-label">{{ data().education.University }}</div>
+                  </div>
+                  <div class="p-row">
+                    <div class="k-label">GPA</div>
+                    <div class="v-label">{{ data().education.GPA }}</div>
+                  </div>
+                  <div class="p-row">
+                    <div class="k-label">Graduation</div>
+                    <div class="v-label">{{ data().education.Graduation }}</div>
+                  </div>
+                  <div class="p-row">
+                    <div class="k-label">Assistantship</div>
+                    <div class="p-chip-group">
+                      <span class="p-chip" style="border-color: var(--accent-green); color: var(--accent-green);">{{ data().education.TA_Invitation }}</span>
+                    </div>
+                  </div>
+                </div>
+              }
+
+              @if (category() === 'experience') {
+                <div class="timeline">
+                  @for (exp of data().experience; track $index) {
+                    <div class="t-item">
+                      <div class="t-role">{{ exp.role }} · {{ exp.company }}</div>
+                      <div class="t-meta">{{ exp.period }}</div>
+                      <div class="t-desc">{{ exp.details }}</div>
+                    </div>
+                  }
+                </div>
+              }
+
+              @if (category() === 'achievements') {
+                <div class="card-list">
+                  @for (ach of data().achievements; track $index) {
+                    <div class="card">
+                      <div class="card-title">{{ ach.title }}</div>
+                      <div class="card-sub">{{ ach.year }}</div>
+                      @if (ach.details) {
+                        <div class="card-desc" style="margin-top: 8px;">{{ ach.details }}</div>
+                      }
+                    </div>
+                  }
+                </div>
+              }
+
+              @if (category() === 'projects') {
+                <div class="card-list">
+                  @for (proj of data().projects; track $index) {
+                    <div class="card">
+                      <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;">
+                        <div class="card-title" style="margin-bottom: 0;">{{ proj.name }}</div>
+                        @if (proj.url) {
+                          <a [href]="proj.url" target="_blank" rel="noopener" style="color: var(--accent-green); font-size: 11px; text-decoration: none; border-bottom: 1px dashed var(--accent-green);">
+                            {{ proj.url.includes('youtube.com') ? 'Watch Demo' : 'GitHub' }}
+                          </a>
+                        }
+                      </div>
+                      <div class="card-sub" style="margin-top: 4px;">{{ proj.stack.join(' · ') }}</div>
+                      <div class="card-desc">{{ proj.desc }}</div>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          }
+        }
+      </div>
+    </div>
+  </div>
+</div>

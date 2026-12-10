@@ -1,0 +1,52 @@
+<div class="terminal-view">
+  <div class="terminal-window">
+    <div class="terminal-titlebar">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <span class="path">guest@ahmed-galal:~</span>
+    </div>
+    <div class="terminal-output" #terminalOutput>
+      @for (line of lines(); track $index) {
+        <div [class]="'term-line ' + line.type">
+          @if (line.type === 'cmd') {
+            <span class="p">$</span>{{ line.text }}
+          } @else {
+            {{ line.text }}
+          }
+        </div>
+      }
+    </div>
+    <div class="terminal-input-line">
+      <span class="prompt">$</span>
+      <input
+        type="text"
+        #terminalInput
+        class="terminal-input"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="type a command..."
+        [value]="inputValue()"
+        [readonly]="isReadOnly()"
+        (input)="onInputChange($event)"
+        (keydown)="onInputKeydown($event)">
+    </div>
+  </div>
+  <div class="suggested-panel">
+    <div class="suggested-title">// try</div>
+    <button
+      class="suggest-cmd"
+      [disabled]="suggestionsDisabled()"
+      (click)="onSuggestClick('show education')">show education</button>
+    <button
+      class="suggest-cmd"
+      [disabled]="suggestionsDisabled()"
+      (click)="onSuggestClick('show experience')">show experience</button>
+    <button
+      class="suggest-cmd"
+      [disabled]="suggestionsDisabled()"
+      (click)="onSuggestClick('show achievements')">show achievements</button>
+    <button
+      class="suggest-cmd"
+      [disabled]="suggestionsDisabled()"
+      (click)="onSuggestClick('show projects')">show projects</button>
+  </div>
+</div>

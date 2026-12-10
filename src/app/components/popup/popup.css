@@ -1,0 +1,358 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease-in-out;
+  padding: 20px;
+}
+
+.overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-wrap {
+  position: relative;
+  transform: scale(0.92) translateY(14px);
+  opacity: 0;
+  transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
+  max-width: 560px;
+  width: 100%;
+}
+
+.overlay.open .modal-wrap {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.close-btn {
+  position: absolute;
+  top: -16px;
+  left: -16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: #000;
+  color: var(--line);
+  font-family: var(--mono);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: background .15s ease, color .15s ease, transform .15s ease;
+}
+
+.close-btn:hover {
+  background: var(--line);
+  color: #000;
+  transform: rotate(90deg);
+}
+
+.modal {
+  border: 2px solid var(--line);
+  background: #0a0a0a;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-tabbar {
+  display: flex;
+  border-bottom: 1px solid var(--line-dim);
+}
+
+.filename-tab {
+  padding: 10px 16px;
+  border-right: 1px solid var(--line-dim);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--line);
+}
+
+.status-tab {
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-green);
+  background: rgba(76, 175, 80, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color .15s ease, background .15s ease;
+}
+
+.status-tab.pending {
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  box-shadow: 0 0 6px var(--accent-green);
+  transition: background .15s ease, box-shadow .15s ease;
+}
+
+.status-tab.pending .status-dot {
+  background: var(--muted);
+  box-shadow: none;
+  animation: blink 0.9s step-end infinite;
+}
+
+.modal-tabbar .spacer {
+  flex: 1;
+}
+
+.copy-btn {
+  border: none;
+  border-left: 1px solid var(--line-dim);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 10px 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color .15s ease, background .15s ease;
+  white-space: nowrap;
+}
+
+.copy-btn:hover {
+  color: var(--line);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.copy-btn.copied {
+  color: var(--accent-green);
+}
+
+/* toggle switch */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 16px 0;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+.toggle-row .lbl {
+  transition: color .15s ease;
+}
+
+.toggle-row .lbl.active {
+  color: var(--line);
+}
+
+.switch {
+  position: relative;
+  width: 38px;
+  height: 20px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--line);
+  transition: transform 0.2s ease-in-out;
+}
+
+.switch.on::after {
+  transform: translateX(17px);
+  background: var(--accent-green);
+}
+
+.modal-body {
+  padding: 18px 20px 22px;
+  overflow-y: auto;
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+/* raw json styling */
+.json-view {
+  white-space: pre;
+  font-family: var(--mono);
+  color: var(--json-punct);
+}
+
+::ng-deep .json-view .k {
+  color: var(--json-key);
+}
+
+::ng-deep .json-view .s {
+  color: var(--json-string);
+}
+
+::ng-deep .json-view .n {
+  color: var(--json-number);
+}
+
+::ng-deep .json-view .b {
+  color: var(--json-bool);
+}
+
+::ng-deep .json-view .br {
+  color: var(--json-bracket);
+}
+
+/* pretty view */
+.pretty-view {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.p-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px dashed var(--line-dim);
+  padding-bottom: 10px;
+}
+
+.p-row .k-label {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.p-row .v-label {
+  color: var(--line);
+  font-weight: 600;
+  text-align: right;
+}
+
+.p-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.p-chip {
+  border: 1px solid var(--line-dim);
+  color: var(--line);
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--line-dim);
+}
+
+.t-item {
+  position: relative;
+}
+
+.t-item::before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  box-shadow: 0 0 6px var(--accent-green);
+}
+
+.t-role {
+  font-weight: 700;
+  color: var(--line);
+  font-size: 14px;
+}
+
+.t-meta {
+  color: var(--muted);
+  font-size: 11.5px;
+  margin: 2px 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.t-desc {
+  color: #c7c7c7;
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  border: 1px solid var(--line-dim);
+  padding: 12px 14px;
+}
+
+.card-title {
+  font-weight: 700;
+  color: var(--line);
+  font-size: 13.5px;
+  margin-bottom: 4px;
+}
+
+.card-sub {
+  color: var(--muted);
+  font-size: 11.5px;
+  margin-bottom: 6px;
+}
+
+.card-desc {
+  color: #c7c7c7;
+  font-size: 12.5px;
+  white-space: pre-wrap;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}

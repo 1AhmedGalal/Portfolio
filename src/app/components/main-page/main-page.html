@@ -1,0 +1,48 @@
+<div class="avatar-wrap">
+  <div class="avatar">
+    <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="100" cy="78" rx="46" ry="34" stroke="white" stroke-width="4" />
+      <line x1="100" y1="112" x2="60" y2="170" stroke="white" stroke-width="4" />
+      <line x1="100" y1="112" x2="140" y2="170" stroke="white" stroke-width="4" />
+      <line x1="100" y1="112" x2="100" y2="170" stroke="white" stroke-width="4" />
+      <circle cx="86" cy="76" r="2.6" fill="white" />
+      <circle cx="114" cy="76" r="2.6" fill="white" />
+      <line x1="100" y1="82" x2="100" y2="92" stroke="white" stroke-width="3" stroke-linecap="round" />
+      <line x1="90" y1="100" x2="110" y2="100" stroke="white" stroke-width="3" stroke-linecap="round" />
+    </svg>
+  </div>
+  <div class="avatar-note">oh no! the profile picture was removed from the files i uploaded. oh well, here's a
+    placeholder</div>
+</div>
+
+<h1 class="name-row">
+  <span class="tag">&lt;h1&gt;</span>
+  <span>{{ nameText() }}</span>
+  <span class="tag">&lt;h1/&gt;</span>
+</h1>
+<div class="role">{{ roleText() }}</div>
+
+<div class="links">
+  <a href="https://www.linkedin.com/in/ahmed-galal-638227247/" target="_blank" rel="noopener">LinkedIn</a>
+  <span class="sep">|</span>
+  <a href="https://github.com/1AhmedGalal" target="_blank" rel="noopener">GitHub</a>
+  <span class="sep">|</span>
+  <a href="mailto:ahmed1g1hamed@gmail.com">Email</a>
+</div>
+
+<div class="nav-panel">
+  <div class="view-toggle">
+    <span class="lbl" [class.active]="portfolioService.activeView() === 'button'">Button View</span>
+    <button class="switch" [class.on]="portfolioService.activeView() === 'terminal'" (click)="toggleTerminalMode()"
+      aria-label="Toggle button or terminal view"></button>
+    <span class="lbl" [class.active]="portfolioService.activeView() === 'terminal'">Terminal View</span>
+  </div>
+
+  @if (portfolioService.activeView() === 'button') {
+  <app-button-view></app-button-view>
+  } @else {
+  <app-terminal-view></app-terminal-view>
+  }
+</div>
+
+<app-popup></app-popup>
